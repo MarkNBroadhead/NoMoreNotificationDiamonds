@@ -6,7 +6,7 @@
 ## SavedVariables: NoMoreNotificationDiamondsDB
 # Project IDs for the BigWigs packager uploads (.github/workflows/release.yml).
 # Remove the leading "# " from each line once the project exists on that site.
-# ## X-Curse-Project-ID: 000000
+## X-Curse-Project-ID: 1868064
 # ## X-Wago-ID: xxxxxxxx
 # ## X-WoWI-ID: 00000
 
