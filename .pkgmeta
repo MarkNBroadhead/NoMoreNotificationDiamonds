@@ -2,3 +2,5 @@ package-as: NoMoreNotificationBubbles
 
 ignore:
   - .github
+  - images
+  - README.md
