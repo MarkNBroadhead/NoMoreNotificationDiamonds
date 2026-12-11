@@ -1,0 +1,29 @@
+# Package and publish a release when a version tag is pushed:
+#   git tag v1.1.0 && git push --tags
+# The BigWigs packager builds the zip (files listed in .pkgmeta are left
+# out), replaces @project-version@ in the TOC, creates a GitHub release and
+# uploads to CurseForge / Wago / WoWInterface for each project ID in the TOC
+# whose API secret is set (CF_API_KEY, WAGO_API_TOKEN, WOWI_API_TOKEN).
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+      WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the changelog needs the history and tags
+      - name: Package and release
+        uses: BigWigsMods/packager@v2

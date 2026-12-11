@@ -1,0 +1,38 @@
+# Daily check for WoW Forever client updates: open a pull request bumping
+# `## Interface:` in the TOC when the live Forever client version changes
+# (p3lim/toc-interface-updater reads it from Blizzard's version server).
+# Merge the pull request, then push a new version tag to release the update.
+# Needs: Settings > Actions > General > "Allow GitHub Actions to create and
+# approve pull requests".
+name: Watch Forever updates
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+concurrency: forever-watch
+
+jobs:
+  interface:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update the TOC Interface version
+        uses: p3lim/toc-interface-updater@v4
+        with:
+          flavor: forever
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          title: Update Interface version for WoW Forever
+          commit-message: Update Interface version for WoW Forever
+          body: |
+            The live WoW Forever client reports a new Interface version.
+            Check in game that the notification markers are still hidden and
+            the settings page still opens before merging.
+          branch: interface-version
+          delete-branch: true
