@@ -21,7 +21,7 @@ The buttons themselves are untouched and still open their windows as usual.
 ## Options
 
 Open **Options → AddOns → No More Notification Diamonds**. Each button has its
-own checkbox, all ticked by default. Untick one to get that button's marker
+own checkbox, all ticked by default. Untick one to get that button's diamond
 back. Choices are saved across sessions and shared by all characters.
 
 ## Installation
@@ -41,3 +41,7 @@ Install from CurseForge, or manually:
   with the BigWigs packager and uploads it.
 - A [daily workflow](.github/workflows/forever-watch.yml) opens a pull
   request when the live WoW Forever client reports a new Interface version.
+
+## License
+
+[MIT](LICENSE)

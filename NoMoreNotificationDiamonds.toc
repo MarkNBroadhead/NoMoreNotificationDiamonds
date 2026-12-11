@@ -1,8 +1,9 @@
 ## Interface: 16001
 ## Title: No More Notification Diamonds
-## Notes: Hides the notification markers on the Legacy, Guild & Communities and Shop micro menu buttons.
+## Notes: Hides the notification diamonds on the Legacy, Guild & Communities and Shop micro menu buttons.
 ## Author: Mark
 ## Version: @project-version@
+## X-License: MIT
 ## SavedVariables: NoMoreNotificationDiamondsDB
 # Project IDs for the BigWigs packager uploads (.github/workflows/release.yml).
 # Remove the leading "# " from each line once the project exists on that site.

@@ -1,4 +1,4 @@
--- Hides the notification marker (the little diamond) on the Legacy,
+-- Hides the notification diamond on the Legacy,
 -- Guild & Communities and Shop micro menu buttons, and keeps it hidden.
 -- Each button can be switched on or off in the AddOns settings panel.
 
@@ -12,7 +12,7 @@ local OPTIONS = {
     { key = "shop", label = "Shop", words = { "Store", "Shop" } },
 }
 
-local db                -- NoMoreNotificationDiamondsDB: key -> true when the marker is hidden
+local db                -- NoMoreNotificationDiamondsDB: key -> true when the diamond is hidden
 local overlays = {}     -- button name -> { overlay, key, wanted }
 local hidingOurselves = false
 
@@ -40,7 +40,7 @@ local function Track(name, overlay, key)
     if overlays[name] then
         return
     end
-    -- "wanted" remembers whether the game wants the marker shown, so it can
+    -- "wanted" remembers whether the game wants the diamond shown, so it can
     -- be restored if the option is switched off.
     local entry = { overlay = overlay, key = key, wanted = overlay:IsShown() }
     overlays[name] = entry
@@ -93,13 +93,18 @@ local function RegisterSettings()
     if not (Settings and Settings.RegisterVerticalLayoutCategory) then
         return
     end
-    local category = Settings.RegisterVerticalLayoutCategory("No More Notification Diamonds")
+    local category, layout = Settings.RegisterVerticalLayoutCategory("No More Notification Diamonds")
+    -- The header lets the checkboxes carry just the button name, which keeps
+    -- the labels short enough not to be cut off.
+    if layout and layout.AddInitializer and CreateSettingsListSectionHeaderInitializer then
+        layout:AddInitializer(CreateSettingsListSectionHeaderInitializer("Hide the notification diamond on"))
+    end
     for _, option in ipairs(OPTIONS) do
         local variable = "NoMoreNotificationDiamonds_" .. option.key
         local setting = Settings.RegisterAddOnSetting(category, variable, option.key, db,
-            "boolean", "Hide " .. option.label .. " notification", true)
+            "boolean", option.label, true)
         Settings.CreateCheckbox(category, setting,
-            "Hide the notification marker on the " .. option.label .. " menu button.")
+            "Hide the notification diamond on the " .. option.label .. " menu button.")
         Settings.SetOnValueChangedCallback(variable, function()
             Apply()
         end)
