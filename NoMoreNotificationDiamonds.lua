@@ -12,7 +12,7 @@ local OPTIONS = {
     { key = "shop", label = "Shop", words = { "Store", "Shop" } },
 }
 
-local db                -- NoMoreNotificationBubblesDB: key -> true when the marker is hidden
+local db                -- NoMoreNotificationDiamondsDB: key -> true when the marker is hidden
 local overlays = {}     -- button name -> { overlay, key, wanted }
 local hidingOurselves = false
 
@@ -93,9 +93,9 @@ local function RegisterSettings()
     if not (Settings and Settings.RegisterVerticalLayoutCategory) then
         return
     end
-    local category = Settings.RegisterVerticalLayoutCategory("No More Notification Bubbles")
+    local category = Settings.RegisterVerticalLayoutCategory("No More Notification Diamonds")
     for _, option in ipairs(OPTIONS) do
-        local variable = "NoMoreNotificationBubbles_" .. option.key
+        local variable = "NoMoreNotificationDiamonds_" .. option.key
         local setting = Settings.RegisterAddOnSetting(category, variable, option.key, db,
             "boolean", "Hide " .. option.label .. " notification", true)
         Settings.CreateCheckbox(category, setting,
@@ -116,8 +116,8 @@ frame:SetScript("OnEvent", function(_, event, arg1)
         if arg1 ~= ADDON_NAME then
             return
         end
-        NoMoreNotificationBubblesDB = NoMoreNotificationBubblesDB or {}
-        db = NoMoreNotificationBubblesDB
+        NoMoreNotificationDiamondsDB = NoMoreNotificationDiamondsDB or {}
+        db = NoMoreNotificationDiamondsDB
         for _, option in ipairs(OPTIONS) do
             if db[option.key] == nil then
                 db[option.key] = true

@@ -1,17 +1,16 @@
-# No More Notification Bubbles
+# No More Notification Diamonds
 
-A small World of Warcraft Forever addon that hides the notification markers
-(the little blue diamonds) on the micro menu buttons, for people who find
+A tiny World of Warcraft Forever addon that hides the notification markers
+(the little blue diamonds) on the menu buttons, for people who find
 them permanently lit.
 
 | Before | After |
 | --- | --- |
-| ![Micro menu with notification markers](images/before.png) | ![Micro menu without notification markers](images/after.png) |
+| ![Menu with notification markers](images/before.png) | ![Menu without notification markers](images/after.png) |
 
 ## What it does
 
-Hides the notification marker on these micro menu buttons, and keeps it
-hidden when the game tries to show it again:
+Hides the notification diamond on any of the menu buttons:
 
 - Legacy
 - Guild & Communities
@@ -21,7 +20,7 @@ The buttons themselves are untouched and still open their windows as usual.
 
 ## Options
 
-Open **Options → AddOns → No More Notification Bubbles**. Each button has its
+Open **Options → AddOns → No More Notification Diamonds**. Each button has its
 own checkbox, all ticked by default. Untick one to get that button's marker
 back. Choices are saved across sessions and shared by all characters.
 
@@ -30,9 +29,9 @@ back. Choices are saved across sessions and shared by all characters.
 Install from CurseForge, or manually:
 
 1. Download the latest zip from the
-   [releases page](https://github.com/MarkNBroadhead/NoMoreNotificationBubbles/releases).
+   [releases page](https://github.com/MarkNBroadhead/NoMoreNotificationDiamonds/releases).
 2. Extract it into `World of Warcraft\_forever_\Interface\AddOns`, so that
-   you end up with an `AddOns\NoMoreNotificationBubbles` folder.
+   you end up with an `AddOns\NoMoreNotificationDiamonds` folder.
 3. Restart the game.
 
 ## Development

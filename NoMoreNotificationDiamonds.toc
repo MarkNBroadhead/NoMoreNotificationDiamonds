@@ -1,13 +1,13 @@
 ## Interface: 16001
-## Title: No More Notification Bubbles
+## Title: No More Notification Diamonds
 ## Notes: Hides the notification markers on the Legacy, Guild & Communities and Shop micro menu buttons.
 ## Author: Mark
 ## Version: @project-version@
-## SavedVariables: NoMoreNotificationBubblesDB
+## SavedVariables: NoMoreNotificationDiamondsDB
 # Project IDs for the BigWigs packager uploads (.github/workflows/release.yml).
 # Remove the leading "# " from each line once the project exists on that site.
 # ## X-Curse-Project-ID: 000000
 # ## X-Wago-ID: xxxxxxxx
 # ## X-WoWI-ID: 00000
 
-NoMoreNotificationBubbles.lua
+NoMoreNotificationDiamonds.lua
