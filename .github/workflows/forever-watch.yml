@@ -29,13 +29,24 @@ jobs:
       - name: Update the TOC Interface version
         uses: p3lim/toc-interface-updater@v4
         with:
-          flavor: forever
+          # Keep the block scalar: the action drops the last line of this
+          # input when it has no trailing newline, and a plain `forever`
+          # silently falls back to the retail version.
+          flavor: |
+            forever
       - name: Commit and tag the update
         id: tag
         run: |
           if git diff --quiet; then
             echo "Interface version unchanged."
             exit 0
+          fi
+          # Forever Interface versions are five digits (1.60.1 -> 16001);
+          # anything else means the updater read another game flavor.
+          interface=$(sed -n 's/^## Interface: *//p' NoMoreNotificationDiamonds.toc | tr -d '\r')
+          if ! [[ "$interface" =~ ^1[0-9]{4}$ ]]; then
+            echo "::error::Unexpected Interface version '$interface', not a WoW Forever version. Nothing committed."
+            exit 1
           fi
           latest=$(git tag --list 'v*' --sort=-v:refname | head -n1)
           if [ -z "$latest" ]; then

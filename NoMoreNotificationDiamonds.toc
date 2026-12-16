@@ -1,4 +1,4 @@
-## Interface: 120107
+## Interface: 16001
 ## Title: No More Notification Diamonds
 ## Notes: Hides the notification diamonds on the Legacy, Guild & Communities and Shop micro menu buttons.
 ## Author: Mark
