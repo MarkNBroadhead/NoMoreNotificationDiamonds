@@ -1,9 +1,10 @@
-# Daily check for WoW Forever client updates: open a pull request bumping
-# `## Interface:` in the TOC when the live Forever client version changes
-# (p3lim/toc-interface-updater reads it from Blizzard's version server).
-# Merge the pull request, then push a new version tag to release the update.
-# Needs: Settings > Actions > General > "Allow GitHub Actions to create and
-# approve pull requests".
+# Daily check for WoW Forever client updates. When the live Forever client
+# version changes (p3lim/toc-interface-updater reads it from Blizzard's
+# version server), this bumps `## Interface:` in the TOC, commits it to main,
+# tags the next patch version (v1.1.1 -> v1.1.2) and runs release.yml to
+# publish it. Nothing is tested in game first.
+# A tag pushed with GITHUB_TOKEN does not start release.yml on its own, so
+# the release job below calls it directly.
 name: Watch Forever updates
 
 on:
@@ -18,21 +19,45 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0 # needs the tags to pick the next version
       - name: Update the TOC Interface version
         uses: p3lim/toc-interface-updater@v4
         with:
           flavor: forever
-      - name: Open a pull request
-        uses: peter-evans/create-pull-request@v8
-        with:
-          title: Update Interface version for WoW Forever
-          commit-message: Update Interface version for WoW Forever
-          body: |
-            The live WoW Forever client reports a new Interface version.
-            Check in game that the notification markers are still hidden and
-            the settings page still opens before merging.
-          branch: interface-version
-          delete-branch: true
+      - name: Commit and tag the update
+        id: tag
+        run: |
+          if git diff --quiet; then
+            echo "Interface version unchanged."
+            exit 0
+          fi
+          latest=$(git tag --list 'v*' --sort=-v:refname | head -n1)
+          if [ -z "$latest" ]; then
+            next=v1.0.0
+          else
+            IFS=. read -r major minor patch <<< "${latest#v}"
+            next="v${major}.${minor}.$((patch + 1))"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update Interface version for WoW Forever"
+          git tag "$next"
+          git push --atomic origin HEAD:main "$next"
+          echo "tag=$next" >> "$GITHUB_OUTPUT"
+          echo "Released $next" >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    needs: interface
+    if: needs.interface.outputs.tag != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ needs.interface.outputs.tag }}
+    secrets: inherit

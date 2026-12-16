@@ -1,5 +1,8 @@
 # Package and publish a release when a version tag is pushed:
 #   git tag v1.1.0 && git push --tags
+# forever-watch.yml also calls this workflow directly after it tags an
+# automatic Interface update, because a tag pushed with GITHUB_TOKEN does not
+# start other workflows.
 # The BigWigs packager builds the zip (files listed in .pkgmeta are left
 # out), replaces @project-version@ in the TOC, creates a GitHub release and
 # uploads to CurseForge / Wago / WoWInterface for each project ID in the TOC
@@ -10,6 +13,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_call:
+    inputs:
+      tag:
+        description: The version tag to release, such as v1.1.2
+        required: true
+        type: string
 
 jobs:
   release:
@@ -24,6 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
           fetch-depth: 0 # the changelog needs the history and tags
       - name: Package and release
         uses: BigWigsMods/packager@v2
